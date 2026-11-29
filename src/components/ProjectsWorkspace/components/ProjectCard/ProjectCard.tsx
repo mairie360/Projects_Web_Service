@@ -7,6 +7,8 @@ import { formatProjectDueDate, getProjectNumber, isProjectOverdue, projectStatus
 import { ProjectActionsMenu } from './components/ProjectActionsMenu';
 import type { ProjectCardProps } from './project-card-types';
 
+const CARD_PILL_STYLE = { height: 24, borderRadius: 6 } as const;
+
 /**
  * Project card of the Kanban and grid views (MAIR-829, Figma F1): key and « … » menu, title, description,
  * labels, priority, « En retard », due date, progress, team and « x/y tâches ». The grid also shows the status.
@@ -29,7 +31,7 @@ export function ProjectCard({
   return (
     <article
       data-variant={variant}
-      className="cursor-pointer rounded-lg border border-[var(--mairie-border)] bg-[var(--mairie-surface)] p-4 shadow-sm transition hover:shadow-md"
+      data-project-card className="cursor-pointer rounded-xl border border-[var(--mairie-border)] bg-[var(--mairie-surface)] p-4 shadow-sm transition hover:shadow-md"
       onClick={() => onOpen?.(project)}
     >
       <div className="mb-2 flex items-center justify-between gap-2">
@@ -61,7 +63,7 @@ export function ProjectCard({
         </button>
       </Heading>
       {/* MAIR-487 (RGAA 10.4, 10.12): the whole description, never cut at 200 % or with the WCAG spacing. */}
-      <p className="mt-1 whitespace-pre-line break-words text-sm text-[var(--mairie-muted)]">{project.description}</p>
+      <p className="mt-1 whitespace-pre-line break-words text-sm leading-5 text-[var(--mairie-muted)]">{project.description}</p>
 
       {project.labels.length > 0 && (
         <TagList label="Étiquettes du projet" items={project.labels} size="s" className="mt-3" />
@@ -70,7 +72,8 @@ export function ProjectCard({
       {/* MAIR-1254 (artifact): priority and « En retard » on the left, the due date pushed to the right. */}
       <div data-project-card-meta className="mt-3 flex flex-wrap items-center justify-between gap-2 text-sm text-[var(--mairie-text)]">
         <span className="flex flex-wrap items-center gap-1.5">
-          <PriorityPill level={project.priority} />
+          {/* MAIR-1254 (29/11 pass): the card priority is a 24 px pill with a 6 px radius, like the artifact. */}
+          <PriorityPill level={project.priority} style={CARD_PILL_STYLE} />
           {overdue && <StatusPill label="En retard" tone="danger" dot />}
         </span>
         <span className="inline-flex items-center gap-1 text-[var(--mairie-muted)]">
@@ -84,7 +87,7 @@ export function ProjectCard({
 
       <div className="mt-3 flex items-center justify-between gap-3 border-t border-[var(--mairie-border)] pt-3">
         <AvatarStack label="Équipe du projet" people={project.assignees.map((assignee) => ({ name: assignee.name }))} max={3} size="s" />
-        <span className="text-sm text-[var(--mairie-muted)]">{project.tasks.completed}/{project.tasks.total} tâches</span>
+        <span className="text-sm text-[var(--mairie-muted)]">{project.tasks.completed} / {project.tasks.total} tâches</span>
       </div>
     </article>
   );
