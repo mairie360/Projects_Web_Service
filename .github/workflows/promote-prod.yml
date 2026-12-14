@@ -29,11 +29,11 @@ jobs:
       contents: write
       packages: write
       actions: read
-    uses: mairie360/CICD/.github/workflows/promote-prod.yml@8eb6151f5ac29bcd0c5ec058617e80e5a741ecd0 # v5.16.1
+    uses: mairie360/CICD/.github/workflows/promote-prod.yml@4c03010af27c1428001cc4c699adc8cb934f14b8 # v5.17.0
     with:
       stack: fronts
       package_name: projects-front
-      cicd_version: "8eb6151f5ac29bcd0c5ec058617e80e5a741ecd0" # v5.16.1
+      cicd_version: "4c03010af27c1428001cc4c699adc8cb934f14b8" # v5.17.0
       sha: ${{ inputs.sha }}
       # A dispatch input reaches the call as a string: the reusable input is a number.
       rgaa_min_rate: ${{ fromJSON(inputs.rgaa_min_rate) }}
